@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/cjn/.nvm/versions/**)",
+      "Read(//usr/local/bin/**)",
+      "Read(//tmp/**)",
+      "Bash(timeout 60 \"/mnt/c/Program Files \\(x86\\)/Microsoft/Edge/Application/msedge.exe\" --headless=new --disable-gpu --no-first-run --enable-logging=stderr --v=0 --virtual-time-budget=10000 --dump-dom http://localhost:8123/)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(timeout 60 \"/mnt/c/Program Files \\(x86\\)/Microsoft/Edge/Application/msedge.exe\" --headless=new --disable-gpu --no-first-run --virtual-time-budget=12000 --dump-dom http://localhost:8123/)",
+      "Bash(sed 's|<script type=\"module\" src=\"js/main.js\"></script>|<div id=\"errlog\" style=\"position:fixed;z-index:999\"></div>\\\\n<script>window.addEventListener\\(\"error\",e=>{document.getElementById\\(\"errlog\"\\).textContent+=\"JSERR: \"+e.message+\" @ \"+e.filename+\":\"+e.lineno+\" \\\\|\";}\\);</script>\\\\n<script type=\"module\" src=\"js/main.js\"></script>\\\\n<script type=\"module\">\\\\nimport {G,update,clickAttack,buyGear,buyStaff} from \"./js/state.js\";\\\\nimport {updateWorld} from \"./js/world.js\";\\\\nimport {updateHUD} from \"./js/ui.js\";\\\\nlet steps=0;\\\\nconst iv=setInterval\\(\\(\\)=>{\\\\n try{\\\\n  updateWorld\\(\\); update\\(0.08\\); updateHUD\\(\\); steps++;\\\\n  if\\(G.enemy&&G.enemy.hp>0\\) clickAttack\\(\\);\\\\n  if\\(G.cash>=10\\) buyGear\\(\"screwdriver\"\\);\\\\n  if\\(G.cash>=25\\) buyStaff\\(\"intern\"\\);\\\\n }catch\\(e\\){document.getElementById\\(\"errlog\"\\).textContent+=\"STEPERR: \"+\\(e.stack||e.message\\);clearInterval\\(iv\\);}\\\\n document.title=\"SMOKE:\"+JSON.stringify\\({steps,enemy:G.enemy?G.enemy.def.name:null,cash:Math.round\\(G.cash\\),kills:G.stats.killsTotal,lvl:G.level,gear:G.gear,staff:G.staff}\\);\\\\n},20\\);\\\\n</script>|' index.html)",
+      "Bash(timeout 60 \"/mnt/c/Program Files \\(x86\\)/Microsoft/Edge/Application/msedge.exe\" --headless=new --no-first-run --virtual-time-budget=20000 --dump-dom http://localhost:8123/smoketest.html)",
+      "Bash(timeout 90 \"/mnt/c/Program Files \\(x86\\)/Microsoft/Edge/Application/msedge.exe\" --headless=new --no-first-run --virtual-time-budget=25000 --dump-dom http://localhost:8123/smoketest.html)",
+      "Bash(curl -s -o /dev/null -w \"server: %{http_code}\\\\n\" http://localhost:8123/)"
+    ]
+  }
+}

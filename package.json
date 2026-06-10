@@ -1,0 +1,9 @@
+{
+  "name": "ctrl-alt-defeat",
+  "version": "1.0.0",
+  "description": "3D IT-support clicker game built with three.js",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8123"
+  }
+}

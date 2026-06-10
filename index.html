@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ctrl+Alt+Defeat — IT Support Clicker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<canvas id="game-canvas"></canvas>
+
+<!-- Layer for damage numbers / coins / ripples (never blocks clicks) -->
+<div id="fx-layer"></div>
+
+<!-- Enemy overlays (nameplate / hp / speech bubble), positioned in JS -->
+<div id="enemy-overlay">
+  <div id="speech-bubble" class="hidden"></div>
+  <div id="enemy-plate" class="hidden">
+    <div id="enemy-name">Enemy</div>
+    <div id="enemy-hpbar"><div id="enemy-hpfill"></div><span id="enemy-hptext"></span></div>
+  </div>
+  <div id="resolved-stamp" class="hidden">✔ RESOLVED</div>
+</div>
+
+<div id="ui">
+
+  <!-- Top bar -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-icon">🛠️</span>
+      <div>
+        <div class="brand-title">CTRL+ALT+DEFEAT</div>
+        <div class="brand-sub">IT Support Clicker</div>
+      </div>
+    </div>
+
+    <div class="stat-card" id="cash-card">
+      <div class="stat-icon">💵</div>
+      <div>
+        <div class="stat-value" id="cash-value">0</div>
+        <div class="stat-label"><span id="income-value">0</span>/sec budget</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">👆</div>
+      <div>
+        <div class="stat-value" id="click-value">1</div>
+        <div class="stat-label">per fix (click)</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🤖</div>
+      <div>
+        <div class="stat-value" id="dps-value">0</div>
+        <div class="stat-label">auto fixes/sec</div>
+      </div>
+    </div>
+
+    <div class="stat-card cert-card" id="cert-card" title="Certifications boost all damage & income by 2% each">
+      <div class="stat-icon">📜</div>
+      <div>
+        <div class="stat-value" id="cert-value">0</div>
+        <div class="stat-label">certs (<span id="cert-bonus">+0%</span>)</div>
+      </div>
+    </div>
+
+    <button id="settings-btn" title="Settings">⚙️</button>
+  </header>
+
+  <!-- Level / progress -->
+  <div id="level-bar">
+    <button id="level-down" class="lvl-arrow" title="Previous floor">◀</button>
+    <div id="level-info">
+      <div id="level-label">Floor 1</div>
+      <div id="level-pips"></div>
+      <div id="boss-timer" class="hidden"><div id="boss-timer-fill"></div><span id="boss-timer-text">30s</span></div>
+    </div>
+    <button id="level-up" class="lvl-arrow" title="Next floor">▶</button>
+  </div>
+
+  <!-- Shop panel -->
+  <aside id="shop">
+    <nav id="shop-tabs">
+      <button class="tab active" data-tab="gear">🧰<span>Gear</span></button>
+      <button class="tab" data-tab="staff">👥<span>Staff</span></button>
+      <button class="tab" data-tab="perks">🔬<span>Perks</span></button>
+      <button class="tab" data-tab="awards">🏅<span>Awards</span></button>
+      <button class="tab" data-tab="prestige">🚀<span>Quit Job</span></button>
+    </nav>
+
+    <div id="buy-amount-row">
+      <span>Buy</span>
+      <button class="buy-amt active" data-amt="1">×1</button>
+      <button class="buy-amt" data-amt="10">×10</button>
+      <button class="buy-amt" data-amt="max">MAX</button>
+    </div>
+
+    <div id="shop-content">
+      <div class="tab-page active" id="page-gear"></div>
+      <div class="tab-page" id="page-staff"></div>
+      <div class="tab-page" id="page-perks"></div>
+      <div class="tab-page" id="page-awards"></div>
+      <div class="tab-page" id="page-prestige"></div>
+    </div>
+  </aside>
+
+  <!-- Toasts -->
+  <div id="toasts"></div>
+
+  <!-- Modals -->
+  <div id="modal-backdrop" class="hidden">
+    <div id="modal" class="glass">
+      <button id="modal-close">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
